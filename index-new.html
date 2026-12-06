@@ -418,6 +418,24 @@
             align-items: center;
             gap: 4px;
         }
+        .copy-trans-btn {
+            background-color: #0f172a;
+            color: #ffffff;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .voice-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
         .lang-select {
             width: 100%;
             background-color: #ffffff;
@@ -568,20 +586,20 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="app-title">Abulaa SOS</h1>
-                    <p class="app-subtitle">100% No-Internet Emergency Mode</p>
+                    <h1 class="app-title" id="ui-app-title">Abulaa SOS</h1>
+                    <p class="app-subtitle" id="ui-app-subtitle">100% No-Internet Emergency Mode</p>
                 </div>
             </div>
-            <span class="no-net-pill">OFFLINE READY</span>
+            <span class="no-net-pill" id="ui-offline-pill">OFFLINE READY</span>
         </div>
 
         <div class="app-body">
             <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="playstore-banner">
                 <div>
-                    <div class="playstore-title">Download the application</div>
-                    <div class="playstore-sub">Google Play Store &bull; Abulaa SOS</div>
+                    <div class="playstore-title" id="ui-banner-title">Download the application</div>
+                    <div class="playstore-sub" id="ui-banner-sub">Google Play Store &bull; Abulaa SOS</div>
                 </div>
-                <span class="playstore-badge">GET APP</span>
+                <span class="playstore-badge" id="ui-banner-badge">GET APP</span>
             </a>
 
             <!-- 1-Tap Instant Emergency Services (Zero Delay) -->
@@ -605,21 +623,21 @@
                 <div class="call-grid">
                     <a id="call-police-link" href="tel:999" onclick="autoLocateInstant()" class="call-card call-police">
                         <div class="call-icon" style="font-size:24px;">🚓</div>
-                        <span class="call-name">Police</span>
+                        <span class="call-name" id="ui-police-name">Police</span>
                         <span class="call-sub" id="police-sub">Call 999</span>
                     </a>
                     <a id="call-ambulance-link" href="tel:999" onclick="autoLocateInstant()" class="call-card call-ambulance">
                         <div class="call-icon" style="font-size:24px;">🚑</div>
-                        <span class="call-name">Ambulance</span>
+                        <span class="call-name" id="ui-ambulance-name">Ambulance</span>
                         <span class="call-sub" id="ambulance-sub">Call 999</span>
                     </a>
                     <a id="call-fire-link" href="tel:999" onclick="autoLocateInstant()" class="call-card call-fire">
                         <div class="call-icon" style="font-size:24px;">🚒</div>
-                        <span class="call-name">Fire Dept</span>
+                        <span class="call-name" id="ui-fire-name">Fire Dept</span>
                         <span class="call-sub" id="fire-sub">Call 999</span>
                     </a>
                 </div>
-                <p style="margin:6px 0 0 0; font-size:11px; font-weight:700; color:#64748b;">
+                <p id="ui-call-note" style="margin:6px 0 0 0; font-size:11px; font-weight:700; color:#64748b;">
                     Real emergencies only. Calling dials emergency services directly; Copy &amp; Send share details with your chosen contact or paste where needed.
                 </p>
             </div>
@@ -627,9 +645,9 @@
             <!-- GPS Location (Normal + Live GPS) & SMS / WhatsApp / Share -->
             <div class="card-box">
                 <div class="gps-header">
-                    <span class="gps-title">GPS Location (Normal &amp; Live)</span>
+                    <span class="gps-title" id="ui-gps-title">GPS Location (Normal &amp; Live)</span>
                     <div style="display:flex; gap:6px; align-items:center;">
-                        <button type="button" onclick="refreshLocation()" class="gps-btn">
+                        <button type="button" id="ui-normal-gps-btn" onclick="refreshLocation()" class="gps-btn">
                             Normal GPS
                         </button>
                         <button type="button" id="live-gps-btn" onclick="toggleLiveGPS()" class="live-gps-btn">
@@ -642,16 +660,16 @@
                 </p>
                 <div class="two-col">
                     <a id="sms-link" href="sms:?body=SOS%20EMERGENCY" onclick="prepareSMSLink(this)" class="sms-btn">
-                        <span>SMS (No Net)</span>
+                        <span id="ui-sms-btn">SMS (No Net)</span>
                     </a>
                     <a id="whatsapp-link" href="https://wa.me/?text=SOS%20EMERGENCY" target="_blank" rel="noopener noreferrer" onclick="prepareWhatsAppLink(this)" class="whatsapp-btn">
-                        <span>WhatsApp</span>
+                        <span id="ui-wa-btn">WhatsApp</span>
                     </a>
                     <button type="button" onclick="copyGPSCoords()" id="copy-gps-btn" class="copy-gps-btn">
-                        <span>Copy GPS</span>
+                        <span id="ui-copy-gps-btn">Copy GPS</span>
                     </button>
                     <button type="button" onclick="shareEmergencyInfo()" id="share-sys-btn" class="share-sys-btn">
-                        <span>Share SOS</span>
+                        <span id="ui-share-sos-btn">Share SOS</span>
                     </button>
                 </div>
                 <p id="no-net-guide" style="margin:8px 0 0 0; font-size:11px; font-weight:700; color:#334155; line-height:1.45;">
@@ -661,12 +679,12 @@
 
             <!-- Sound Ring & Back Camera Flash Beacon -->
             <div class="beacon-box">
-                <div class="gps-title" style="color:#991b1b;">Find-Me Sound Siren &amp; Back Camera Flash</div>
+                <div class="gps-title" id="ui-beacon-title" style="color:#991b1b;">Find-Me Sound Siren &amp; Back Camera Flash</div>
                 <button type="button" id="beacon-btn" onclick="toggleSoundBeacon()" class="beacon-btn">
-                    <span>RING PHONE ALARM NOW</span>
+                    <span id="ui-alarm-btn-text">RING PHONE ALARM NOW</span>
                 </button>
                 <button type="button" id="strobe-btn" onclick="toggleScreenStrobe()" class="strobe-btn">
-                    <span>BACK CAMERA FLASH: OFF</span>
+                    <span id="ui-flash-btn-text">BACK CAMERA FLASH: OFF</span>
                 </button>
                 <p id="beacon-status" class="beacon-note">
                     Blinks ON / OFF / ON / OFF on the rear camera flashlight (back of phone). Police or trusted contacts reach you by calling your phone number or opening your sent map link.
@@ -675,41 +693,41 @@
 
             <!-- 1-Click Offline Voice Alerts -->
             <div class="card-box">
-                <p class="gps-title" style="margin-bottom:8px;">⚡ 1-Click Voice Alerts (Tap Picture)</p>
+                <p class="gps-title" id="ui-presets-title" style="margin-bottom:8px;">⚡ 1-Click Voice Alerts (Tap Picture)</p>
                 <div class="preset-list">
                     <button type="button" onclick="triggerPreset('I am walking alone on the road and I feel scared! Please stay on the phone and talk with me until I am safe!')" class="preset-btn" style="border-color:#93c5fd; background-color:#eff6ff;">
                         <div class="preset-pic" style="background-color:#dbeafe; font-size:26px;">🚶</div>
-                        <span>Walking alone &amp; scared! Stay on the line with me!</span>
+                        <span id="ui-preset-alone">Walking alone &amp; scared! Stay on the line with me!</span>
                     </button>
 
                     <button type="button" onclick="triggerPreset('There is a thief behind me! Please help me!')" class="preset-btn">
                         <div class="preset-pic" style="background-color:#fee2e2; font-size:26px;">🏃</div>
-                        <span>Thief behind me! Please help!</span>
+                        <span id="ui-preset-thief">Thief behind me! Please help!</span>
                     </button>
 
                     <button type="button" onclick="triggerPreset('My house is being robbed right now! Please send police!')" class="preset-btn">
                         <div class="preset-pic" style="background-color:#fef3c7; font-size:26px;">🏠</div>
-                        <span>My house is being robbed! Send police!</span>
+                        <span id="ui-preset-robbery">My house is being robbed! Send police!</span>
                     </button>
 
                     <button type="button" onclick="triggerPreset('I am in extreme danger! Please help me immediately!')" class="preset-btn">
                         <div class="preset-pic" style="background-color:#fee2e2; font-size:24px;">🆘</div>
-                        <span>I am in extreme danger! Help me now!</span>
+                        <span id="ui-preset-danger">I am in extreme danger! Help me now!</span>
                     </button>
 
                     <button type="button" onclick="triggerPreset('Emergency! I have no medicine or pills and no hospital or ID papers with me! Help me now!')" class="preset-btn">
                         <div class="preset-pic" style="background-color:#fef2f2; font-size:26px;">💊</div>
-                        <span>Emergency! No medicine, no hospital papers! Help!</span>
+                        <span id="ui-preset-nomeds">Emergency! No medicine, no hospital papers! Help!</span>
                     </button>
 
                     <button type="button" onclick="triggerPreset('My house is on fire! We need firefighters and an ambulance immediately!')" class="preset-btn">
                         <div class="preset-pic" style="background-color:#ffedd5; font-size:26px;">🔥</div>
-                        <span>House on fire! Need Fire &amp; Ambulance!</span>
+                        <span id="ui-preset-fire">House on fire! Need Fire &amp; Ambulance!</span>
                     </button>
 
                     <button type="button" onclick="triggerPreset('Small children or a baby are in danger! Please help us immediately!')" class="preset-btn">
                         <div class="preset-pic" style="background-color:#dbeafe; font-size:26px;">👶</div>
-                        <span>Children or baby in danger! Help!</span>
+                        <span id="ui-preset-children">Children or baby in danger! Help!</span>
                     </button>
                 </div>
             </div>
@@ -717,26 +735,31 @@
             <!-- Offline Voice & Text Translator -->
             <div class="voice-box">
                 <div class="voice-top">
-                    <span class="voice-title">
+                    <span class="voice-title" id="ui-voice-title">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                             <rect x="9" y="2" width="6" height="11" rx="3" fill="#4F46E5"/>
                             <path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
                             <path d="M12 18V22M8 22H16" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
                         </svg>
-                        <span>Voice &amp; Translator (Speak to People)</span>
+                        <span id="ui-voice-title-text">Voice &amp; Translator (Speak to People)</span>
                     </span>
-                    <button type="button" onclick="speakLastReply()" class="speak-again-btn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 9V15H8L13 19V5L8 9H4Z" fill="#FFFFFF"/>
-                            <path d="M16 8.5C17.2 9.7 17.2 14.3 16 15.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        <span>Speak</span>
-                    </button>
+                    <div class="voice-actions">
+                        <button type="button" id="copy-trans-btn" onclick="copyTranslatedText()" class="copy-trans-btn">
+                            <span id="ui-copy-trans-text">Copy</span>
+                        </button>
+                        <button type="button" onclick="speakLastReply()" class="speak-again-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 9V15H8L13 19V5L8 9H4Z" fill="#FFFFFF"/>
+                                <path d="M16 8.5C17.2 9.7 17.2 14.3 16 15.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span id="ui-speak-btn-text">Speak</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="two-col">
                     <div>
-                        <label for="my-lang" class="lang-label">Your Language:</label>
+                        <label for="my-lang" id="ui-my-lang-label" class="lang-label">Your Language:</label>
                         <select id="my-lang" class="lang-select" onchange="updateTranslatorPreview()">
                             <option value="ti-ER" selected>Tigrinya (Eritrea)</option>
                             <option value="ar-SD">Arabic (Sudan)</option>
@@ -754,7 +777,7 @@
                         </select>
                     </div>
                     <div>
-                        <label for="local-lang" class="lang-label">Speak To Responder In:</label>
+                        <label for="local-lang" id="ui-local-lang-label" class="lang-label">Speak To Responder In:</label>
                         <select id="local-lang" class="lang-select" onchange="updateTranslatorPreview()">
                             <option value="en-GB" selected>English (UK / Europe)</option>
                             <option value="en-US">English (US)</option>
@@ -801,7 +824,7 @@
                         class="msg-input"
                         onkeydown="if(event.key==='Enter'){ event.preventDefault(); processMessageInput(); }"
                     />
-                    <button type="button" onclick="processMessageInput()" class="send-btn">
+                    <button type="button" id="ui-send-btn" onclick="processMessageInput()" class="send-btn">
                         Send
                     </button>
                 </div>
@@ -812,8 +835,8 @@
 
             <!-- Medical & Emergency Contact Card (Saved Offline) -->
             <div class="card-box">
-                <div class="gps-title" style="margin-bottom:8px;">Medical &amp; Trusted Contact Card (Offline)</div>
-                <p style="margin:0 0 8px 0; font-size:11px; font-weight:700; color:#475569; line-height:1.45;">
+                <div class="gps-title" id="ui-med-title" style="margin-bottom:8px;">Medical &amp; Trusted Contact Card (Offline)</div>
+                <p id="ui-med-guide" style="margin:0 0 8px 0; font-size:11px; font-weight:700; color:#475569; line-height:1.45;">
                     1) Name &amp; Blood Type: Your name and blood group (e.g. Ali - O+) for doctors/paramedics.<br/>
                     2) Medical condition / allergy / meds: Any illness, drug allergy, or daily medicine.<br/>
                     3) Trusted contact phone: Phone number of family/friend who receives your SMS &amp; WhatsApp SOS (and can call you back while you walk alone).
@@ -829,7 +852,7 @@
                 </button>
             </div>
 
-            <div class="footer-note">
+            <div class="footer-note" id="ui-footer-note">
                 Abulaa SOS &bull; UK, US, Italy, France, Europe, Eritrea, Sudan, Ethiopia, Somalia, Kuwait &amp; Saudi
             </div>
         </div>
@@ -847,21 +870,555 @@
         let torchInterval = null;
         let lastSpokenText = "Please help me! Emergency!";
         let lastSpokenLang = "en-GB";
+        let activeEmergencyReason = "";
         let audioCtx = null;
 
         const countryEmergencyMap = {
-            "UK": { police: "999", ambulance: "999", fire: "999", label: "United Kingdom (999)" },
-            "US": { police: "911", ambulance: "911", fire: "911", label: "United States (911)" },
-            "IT": { police: "112", ambulance: "113", fire: "118", label: "Italy (112 / 113 / 118)" },
-            "FR": { police: "17", ambulance: "15", fire: "18", label: "France (15 / 17 / 18 / 112)" },
-            "EU": { police: "112", ambulance: "112", fire: "112", label: "All Europe (112)" },
-            "ER": { police: "113", ambulance: "114", fire: "116", label: "Eritrea (113 / 114 / 116)" },
-            "SD": { police: "999", ambulance: "333", fire: "998", label: "Sudan (999 / 333 / 998)" },
-            "ET": { police: "991", ambulance: "907", fire: "939", label: "Ethiopia (991 / 907 / 939)" },
-            "SO": { police: "888", ambulance: "555", fire: "999", label: "Somalia (888 / 555 / 999)" },
-            "KW": { police: "112", ambulance: "112", fire: "112", label: "Kuwait (112)" },
-            "SA": { police: "999", ambulance: "997", fire: "998", label: "Saudi Arabia (999 / 997 / 998)" }
+            "UK": { police: "999", ambulance: "999", fire: "999", label: "United Kingdom (999)", uiLang: "en" },
+            "US": { police: "911", ambulance: "911", fire: "911", label: "United States (911)", uiLang: "en" },
+            "IT": { police: "112", ambulance: "113", fire: "118", label: "Italy (112 / 113 / 118)", uiLang: "it" },
+            "FR": { police: "17", ambulance: "15", fire: "18", label: "France (15 / 17 / 18 / 112)", uiLang: "fr" },
+            "EU": { police: "112", ambulance: "112", fire: "112", label: "All Europe (112)", uiLang: "eu" },
+            "ER": { police: "113", ambulance: "114", fire: "116", label: "Eritrea (113 / 114 / 116)", uiLang: "ti" },
+            "SD": { police: "999", ambulance: "333", fire: "998", label: "Sudan (999 / 333 / 998)", uiLang: "ar" },
+            "ET": { police: "991", ambulance: "907", fire: "939", label: "Ethiopia (991 / 907 / 939)", uiLang: "am" },
+            "SO": { police: "888", ambulance: "555", fire: "999", label: "Somalia (888 / 555 / 999)", uiLang: "so" },
+            "KW": { police: "112", ambulance: "112", fire: "112", label: "Kuwait (112)", uiLang: "ar" },
+            "SA": { police: "999", ambulance: "997", fire: "998", label: "Saudi Arabia (999 / 997 / 998)", uiLang: "ar" }
         };
+
+        const uiLocalePack = {
+            "en": {
+                dir: "ltr",
+                subtitle: "100% No-Internet Emergency Mode",
+                offlinePill: "OFFLINE READY",
+                bannerTitle: "Download the application",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "GET APP",
+                police: "Police",
+                ambulance: "Ambulance",
+                fire: "Fire Dept",
+                callSub: (n) => `Call ${n}`,
+                callNote: "Real emergencies only. Calling dials emergency services directly; Copy & Send share details with your chosen contact or paste where needed.",
+                gpsTitle: "GPS Location (Normal & Live)",
+                normalGps: "Normal GPS",
+                liveOff: "Live GPS: OFF",
+                liveOn: "Live GPS: ON",
+                gpsDefault: 'Tap "Normal GPS" or "Live GPS" (or tap any call button) to read location',
+                smsBtn: "SMS (No Net)",
+                waBtn: "WhatsApp",
+                copyGps: "Copy GPS",
+                shareSos: "Share SOS",
+                noNetGuide: "No Internet? 1) Call 999/112/911 (cellular voice works without data). 2) Tap SMS (No Net) to send GPS numbers + SOS text via phone network. 3) Keep this page opened once with internet so saved data stays on your device.",
+                beaconTitle: "Find-Me Sound Siren & Back Camera Flash",
+                alarmBtn: "RING PHONE ALARM NOW",
+                alarmStop: "STOP RINGING ALARM",
+                flashOff: "BACK CAMERA FLASH: OFF",
+                flashOn: "BACK CAMERA FLASH: ON (BLINKING)",
+                beaconNote: "Blinks ON / OFF / ON / OFF on the rear camera flashlight (back of phone). Police or trusted contacts reach you by calling your phone number or opening your sent map link.",
+                presetsTitle: "⚡ 1-Click Voice Alerts (Tap Picture)",
+                presetAlone: "Walking alone & scared! Stay on the line with me!",
+                presetThief: "Thief behind me! Please help!",
+                presetRobbery: "My house is being robbed! Send police!",
+                presetDanger: "I am in extreme danger! Help me now!",
+                presetNomeds: "Emergency! No medicine, no hospital papers! Help!",
+                presetFire: "House on fire! Need Fire & Ambulance!",
+                presetChildren: "Children or baby in danger! Help!",
+                voiceTitle: "Voice & Translator (Speak to People)",
+                copyText: "Copy",
+                speakText: "Speak",
+                myLangLabel: "Your Language:",
+                localLangLabel: "Speak To Responder In:",
+                origPlaceholderPrompt: "Type your message or tap the microphone to speak",
+                transPlaceholderPrompt: "Ready to translate & speak out loud",
+                inputPlaceholder: "Type message here...",
+                sendBtn: "Send",
+                voiceNote: "Tap Speak to test sound or Mic to speak.",
+                medTitle: "Medical & Trusted Contact Card (Offline)",
+                medGuide: "1) Name & Blood Type: Your name and blood group (e.g. Ali - O+) for doctors/paramedics.<br/>2) Medical condition / allergy / meds: Any illness, drug allergy, or daily medicine.<br/>3) Trusted contact phone: Phone number of family/friend who receives your SMS & WhatsApp SOS (and can call you back while you walk alone).",
+                medNamePh: "Name & Blood Type (e.g. Ali - O+)",
+                medNotesPh: "Medical condition / allergy / meds...",
+                medPhonePh: "Trusted contact phone (e.g. +44...)",
+                saveMedBtn: "Save Emergency Info",
+                copyFullBtn: "Copy Full SOS + Medical Info"
+            },
+            "ar": {
+                dir: "rtl",
+                subtitle: "وضع الطوارئ ١٠٠٪ بدون إنترنت",
+                offlinePill: "جاهز بدون نت",
+                bannerTitle: "تحميل التطبيق",
+                bannerSub: "متجر جوجل بلاي • Abulaa SOS",
+                bannerBadge: "تثبيت",
+                police: "الشرطة",
+                ambulance: "الإسعاف",
+                fire: "المطافئ",
+                callSub: (n) => `اتصال ${n}`,
+                callNote: "للحالات الطارئة الحقيقية فقط. الاتصال يطلب الطوارئ مباشرة؛ والنسخ والإرسال يشاركان موقعك مع من تختاره.",
+                gpsTitle: "موقع GPS (عادي ومباشر)",
+                normalGps: "GPS عادي",
+                liveOff: "GPS مباشر: مغلق",
+                liveOn: "GPS مباشر: شغال",
+                gpsDefault: 'اضغط "GPS عادي" أو "GPS مباشر" (أو أي زر اتصال) لقراءة الموقع',
+                smsBtn: "رسالة SMS (بدون نت)",
+                waBtn: "واتساب",
+                copyGps: "نسخ GPS",
+                shareSos: "مشاركة SOS",
+                noNetGuide: "ما في إنترنت؟ ١) اتصل على رقم الطوارئ (المكالمات الخلوية تعمل بدون بيانات). ٢) اضغط SMS لإرسال إحداثيات GPS والرسالة عبر شبكة الجوال. ٣) افتح الصفحة مرة واحدة بالإنترنت لحفظ بياناتك على الجهاز.",
+                beaconTitle: "صفارة إنذار وفلاش الكاميرا الخلفية",
+                alarmBtn: "تشغيل صوت الإنذار الآن",
+                alarmStop: "إيقاف صوت الإنذار",
+                flashOff: "فلاش الكاميرا الخلفية: مغلق",
+                flashOn: "فلاش الكاميرا الخلفية: شغال (وميض)",
+                beaconNote: "يومض تشغيل/إيقاف على فلاش الكاميرا الخلفية. يمكن للشرطة أو جهات الاتصال الوصول إليك بالاتصال برقمك أو فتح رابط الخريطة.",
+                presetsTitle: "⚡ تنبيهات صوتية بنقرة واحدة (اضغط الصورة)",
+                presetAlone: "أمشي لوحدي في الطريق وخائف! ابقَ معي على الخط!",
+                presetThief: "يوجد لص خلفي! ساعدوني!",
+                presetRobbery: "منزلي يتعرض للسرقة الآن! أرسلوا الشرطة!",
+                presetDanger: "أنا في خطر شديد! ساعدوني الآن!",
+                presetNomeds: "طوارئ! لا يوجد معي دواء ولا أوراق مستشفى! ساعدوني!",
+                presetFire: "منزلي يحترق! نحتاج المطافئ والإسعاف فوراً!",
+                presetChildren: "أطفال صغار أو رضيع في خطر! ساعدونا الآن!",
+                voiceTitle: "الصوت والترجمة (للتحدث مع الناس)",
+                copyText: "نسخ",
+                speakText: "نطق",
+                myLangLabel: "لغتك أنت:",
+                localLangLabel: "تحدث مع المستجيب بلغة:",
+                origPlaceholderPrompt: "اكتب رسالتك أو اضغط الميكروفون للتحدث",
+                transPlaceholderPrompt: "جاهز للترجمة والنطق بصوت واضح",
+                inputPlaceholder: "اكتب الرسالة هنا...",
+                sendBtn: "إرسال",
+                voiceNote: "اضغط نطق لتجربة الصوت أو الميكروفون للتحدث.",
+                medTitle: "بطاقة المعلومات الطبية وجهات الاتصال (بدون نت)",
+                medGuide: "١) الاسم وفصيلة الدم: اسمك وفصيلة دمك (مثل علي - O+) للمسعفين.<br/>٢) الحالة الطبية / الحساسية / الأدوية: أي مرض أو حساسية أو دواء يومي.<br/>٣) رقم قريب موثوق: رقم شخص يستلم رسائلك ويمكنه الاتصال بك أثناء مشيك.",
+                medNamePh: "الاسم وفصيلة الدم (مثال: علي - O+)",
+                medNotesPh: "حالة طبية / حساسية / أدوية...",
+                medPhonePh: "رقم قريب موثوق (مثال: +966...)",
+                saveMedBtn: "حفظ معلومات الطوارئ",
+                copyFullBtn: "نسخ كامل SOS + المعلومات الطبية"
+            },
+            "ti": {
+                dir: "ltr",
+                subtitle: "100% ዘይ-ኢንተርኔት ናይ ህጹጽ እዋን ኩነታት",
+                offlinePill: "ብዘይ መስመር ድሉው",
+                bannerTitle: "ኣፕሊኬሽን ኣውርድ",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "ውረድ",
+                police: "ፖሊስ",
+                ambulance: "ኣምቡላንስ",
+                fire: "መጥፋእ ሓዊ",
+                callSub: (n) => `ደውል ${n}`,
+                callNote: "ንናይ ሓቂ ህጹጽ ኩነታት ጥራይ። ምድዋል ናብ ህጹጽ ኣገልግሎት ይድውል፤ ቅዳሕን ልኣኽን ምስ ዝመረጽካዮ ሰብ የካፍል።",
+                gpsTitle: "GPS ቦታ (ዕለታዊን ቀጥታን)",
+                normalGps: "ዕለታዊ GPS",
+                liveOff: "ቀጥታ GPS: ጠፊኡ",
+                liveOn: "ቀጥታ GPS: ይሰርሕ",
+                gpsDefault: 'ቦታ ንምርካብ "ዕለታዊ GPS" ወይ "ቀጥታ GPS" ጠውቕ',
+                smsBtn: "SMS (ዘይ ኔት)",
+                waBtn: "WhatsApp",
+                copyGps: "GPS ቅዳሕ",
+                shareSos: "SOS ኣካፍል",
+                noNetGuide: "ኢንተርኔት የለን? 1) ናብ ህጹጽ ቁጽሪ ደውል። 2) ቁጽሪ GPS ብ SMS ስደድ። 3) ሓበሬታ ንምዕቃብ ብኢንተርኔት ሓደ ጊዜ ክፈቶ።",
+                beaconTitle: "ናይ መርከቢ ደወልን ድሕሪት ፍላሽ ካሜራን",
+                alarmBtn: "ናይ ህጹጽ ደወል ኣድውል",
+                alarmStop: "ደወል ኣቋርጽ",
+                flashOff: "ድሕሪት ፍላሽ ካሜራ: ጠፊኡ",
+                flashOn: "ድሕሪት ፍላሽ ካሜራ: ይበርህ",
+                beaconNote: "ኣብ ድሕሪት ካሜራ ይበርህን ይጠፍእን። ፖሊስ ወይ ፈተውትኻ ብስልኪ ወይ ብሊንክ ካርታ ይረኽቡኻ።",
+                presetsTitle: "⚡ ናይ ሓደ ጠውቃ ናይ ድምጺ መልእኽቲ",
+                presetAlone: "ኣብ መንገዲ በይነይ ይኸይድ ኣለኹ፣ ፈሪhe ኣለኹ! ብስልኪ ተዛረቡኒ!",
+                presetThief: "ድሕረይ ሰራቂ ኣሎ! ሓግዙኒ!",
+                presetRobbery: "ገዛይ ይዝረፍ ኣሎ! ፖሊስ ስደዱልና!",
+                presetDanger: "ኣብ ብርቱዕ ሓደጋ ኣለኹ! ቀልጥፉ ሓግዙኒ!",
+                presetNomeds: "ህጹጽ! መድሃኒት ወይ ወረቐት ሆስፒታል የብለይን! ሓግዙኒ!",
+                presetFire: "ገዛይ ብሓዊ ይነድድ ኣሎ! ፖሊስን ኣምቡላንስን ስደዱ!",
+                presetChildren: "ንእሽተይ ቆልዑ ኣብ ሓደጋ ኣለዉ! ቀልጥፉ ሓግዙና!",
+                voiceTitle: "ድምጽን ትርጉምን (ምስ ሰባት ንምዝራብ)",
+                copyText: "ቅዳሕ",
+                speakText: "ተዛረብ",
+                myLangLabel: "ቋንቋኻ:",
+                localLangLabel: "ምስ ተቐባሊ ተዛረብ ብቋንቋ:",
+                origPlaceholderPrompt: "መልእኽትኻ ጽሓፍ ወይ ማይክሮፎን ጠውቕ",
+                transPlaceholderPrompt: "ንምትርጓምን ብድምጺ ንምዝራብን ድሉው",
+                inputPlaceholder: "መልእኽቲ ኣብዚ ጽሓፍ...",
+                sendBtn: "ስደድ",
+                voiceNote: "ድምጺ ንምፍታን ተዛረብ ወይ ማይክ ጠውቕ።",
+                medTitle: "ሕክምናዊን ናይ ህጹጽ ርክብን ካርድ",
+                medGuide: "1) ስምን ዓይነት ደምን (ንኣብነት Ali - O+)።<br/>2) ሕማም / ኣለርጂ / መድሃኒት።<br/>3) ቁጽሪ ስልኪ ናይ ቀረባ ሰብ።",
+                medNamePh: "ስምን ዓይነት ደምን (ንኣብነት Ali - O+)",
+                medNotesPh: "ሕማም / ኣለርጂ / መድሃኒት...",
+                medPhonePh: "ቁጽሪ ቀረባ ሰብ...",
+                saveMedBtn: "ሓበሬታ ህጹጽ ዓቅብ",
+                copyFullBtn: "ምሉእ SOS + ሕክምናዊ ሓበሬታ ቅዳሕ"
+            },
+            "it": {
+                dir: "ltr",
+                subtitle: "Modalità Emergenza 100% Senza Internet",
+                offlinePill: "PRONTO OFFLINE",
+                bannerTitle: "Scarica l'applicazione",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "OTTIENI",
+                police: "Polizia",
+                ambulance: "Ambulanza",
+                fire: "Vigili del Fuoco",
+                callSub: (n) => `Chiama ${n}`,
+                callNote: "Solo per emergenze reali. La chiamata contatta i soccorsi; Copia e Invia condividono i dettagli.",
+                gpsTitle: "Posizione GPS (Normale e Live)",
+                normalGps: "GPS Normale",
+                liveOff: "GPS Live: SPENTO",
+                liveOn: "GPS Live: ATTIVO",
+                gpsDefault: 'Tocca "GPS Normale" o "GPS Live" per leggere la posizione',
+                smsBtn: "SMS (Senza Rete)",
+                waBtn: "WhatsApp",
+                copyGps: "Copia GPS",
+                shareSos: "Condividi SOS",
+                noNetGuide: "Senza Internet? 1) Chiama 112/113/118. 2) Tocca SMS per inviare coordinate GPS. 3) Apri una volta con internet per salvare i dati.",
+                beaconTitle: "Sirena Allarme e Flash Fotocamera Posteriore",
+                alarmBtn: "SUONA ALLARME ORA",
+                alarmStop: "FERMA ALLARME",
+                flashOff: "FLASH POSTERIORE: SPENTO",
+                flashOn: "FLASH POSTERIORE: ACCESO",
+                beaconNote: "Lampeggia sul flash posteriore del telefono. I soccorsi possono chiamarti o aprire il link della mappa.",
+                presetsTitle: "⚡ Avvisi Vocali 1-Tocca (Tocca Immagine)",
+                presetAlone: "Cammino da solo per strada e ho paura! Resta al telefono con me!",
+                presetThief: "C'è un ladro dietro di me! Aiutatemi!",
+                presetRobbery: "Stanno svaligiando casa mia adesso! Mandate la polizia!",
+                presetDanger: "Sono in grave pericolo! Aiutatemi subito!",
+                presetNomeds: "Emergenza! Non ho medicine né documenti d'ospedale! Aiuto!",
+                presetFire: "La mia casa è in fiamme! Servono pompieri e ambulanza!",
+                presetChildren: "Bambini piccoli o neonato in pericolo! Aiutateci subito!",
+                voiceTitle: "Voce e Traduttore (Parla con le Persone)",
+                copyText: "Copia",
+                speakText: "Parla",
+                myLangLabel: "La Tua Lingua:",
+                localLangLabel: "Parla all'Operatore in:",
+                origPlaceholderPrompt: "Scrivi il messaggio o tocca il microfono per parlare",
+                transPlaceholderPrompt: "Pronto per tradurre e parlare ad alta voce",
+                inputPlaceholder: "Scrivi qui il messaggio...",
+                sendBtn: "Invia",
+                voiceNote: "Tocca Parla per testare l'audio o il Microfono per parlare.",
+                medTitle: "Scheda Medica e Contatto Fidato (Offline)",
+                medGuide: "1) Nome e Gruppo Sanguigno (es. Ali - O+).<br/>2) Condizioni mediche / allergie / farmaci.<br/>3) Telefono contatto fidato per SMS e WhatsApp SOS.",
+                medNamePh: "Nome e Gruppo Sanguigno (es. Ali - O+)",
+                medNotesPh: "Condizioni mediche / allergie / farmaci...",
+                medPhonePh: "Telefono contatto fidato...",
+                saveMedBtn: "Salva Info Emergenza",
+                copyFullBtn: "Copia SOS Completo + Info Mediche"
+            },
+            "fr": {
+                dir: "ltr",
+                subtitle: "Mode Urgence 100% Sans Internet",
+                offlinePill: "PRÊT HORS LIGNE",
+                bannerTitle: "Télécharger l'application",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "INSTALLER",
+                police: "Police",
+                ambulance: "Ambulance",
+                fire: "Pompiers",
+                callSub: (n) => `Appeler ${n}`,
+                callNote: "Urgences réelles uniquement. L'appel compose le numéro d'urgence ; Copier et Envoyer partagent vos infos.",
+                gpsTitle: "Position GPS (Normal & Direct)",
+                normalGps: "GPS Normal",
+                liveOff: "GPS Direct : ARRÊT",
+                liveOn: "GPS Direct : ACTIF",
+                gpsDefault: 'Appuyez sur "GPS Normal" ou "GPS Direct" pour lire la position',
+                smsBtn: "SMS (Sans Réseau)",
+                waBtn: "WhatsApp",
+                copyGps: "Copier GPS",
+                shareSos: "Partager SOS",
+                noNetGuide: "Pas d'internet ? 1) Appelez 15/17/18/112. 2) Appuyez sur SMS pour envoyer les coordonnées GPS. 3) Ouvrez une fois avec internet pour garder vos données.",
+                beaconTitle: "Sirène d'Alarme & Flash Caméra Arrière",
+                alarmBtn: "SONNER L'ALARME MAINTENANT",
+                alarmStop: "ARRÊTER L'ALARME",
+                flashOff: "FLASH ARRIÈRE : ARRÊT",
+                flashOn: "FLASH ARRIÈRE : ACTIF",
+                beaconNote: "Clignote sur le flash arrière du téléphone. Les secours peuvent vous appeler ou ouvrir le lien de la carte.",
+                presetsTitle: "⚡ Alertes Vocales 1 Clic (Appuyer sur l'Image)",
+                presetAlone: "Je marche seul dans la rue et j'ai peur ! Restez en ligne avec moi !",
+                presetThief: "Il y a un voleur derrière moi ! Aidez-moi !",
+                presetRobbery: "Ma maison est cambriolée maintenant ! Envoyez la police !",
+                presetDanger: "Je suis en grand danger ! Aidez-moi immédiatement !",
+                presetNomeds: "Urgence ! Pas de médicaments ni papiers d'hôpital ! Aidez-moi !",
+                presetFire: "Ma maison est en feu ! Pompiers et ambulance urgent !",
+                presetChildren: "Jeunes enfants ou bébé en danger ! Aidez-nous vite !",
+                voiceTitle: "Voix & Traducteur (Parler aux Gens)",
+                copyText: "Copier",
+                speakText: "Parler",
+                myLangLabel: "Votre Langue :",
+                localLangLabel: "Parler à l'Interlocuteur en :",
+                origPlaceholderPrompt: "Écrivez votre message ou appuyez sur le micro pour parler",
+                transPlaceholderPrompt: "Prêt à traduire et parler à voix haute",
+                inputPlaceholder: "Écrire le message ici...",
+                sendBtn: "Envoyer",
+                voiceNote: "Appuyez sur Parler pour tester le son ou sur le Micro.",
+                medTitle: "Fiche Médicale & Contact de Confiance (Hors ligne)",
+                medGuide: "1) Nom & Groupe sanguin (ex. Ali - O+).<br/>2) État médical / allergies / médicaments.<br/>3) Téléphone d'un proche pour SMS et WhatsApp SOS.",
+                medNamePh: "Nom & Groupe sanguin (ex. Ali - O+)",
+                medNotesPh: "État médical / allergies / médicaments...",
+                medPhonePh: "Téléphone contact de confiance...",
+                saveMedBtn: "Enregistrer Infos Urgence",
+                copyFullBtn: "Copier SOS Complet + Infos Médicales"
+            },
+            "eu": {
+                dir: "ltr",
+                subtitle: "100% Offline Emergency Mode (Europe 112)",
+                offlinePill: "OFFLINE READY",
+                bannerTitle: "Download the application",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "GET APP",
+                police: "Police",
+                ambulance: "Ambulance",
+                fire: "Fire Dept",
+                callSub: (n) => `Call ${n}`,
+                callNote: "Real emergencies only. Calling dials 112/emergency services directly; Copy & Send share details.",
+                gpsTitle: "GPS Location (Normal & Live)",
+                normalGps: "Normal GPS",
+                liveOff: "Live GPS: OFF",
+                liveOn: "Live GPS: ON",
+                gpsDefault: 'Tap "Normal GPS" or "Live GPS" to read location',
+                smsBtn: "SMS (No Net)",
+                waBtn: "WhatsApp",
+                copyGps: "Copy GPS",
+                shareSos: "Share SOS",
+                noNetGuide: "No Internet? 1) Call 112. 2) Tap SMS to send GPS coordinates. 3) Open once with internet to keep saved data.",
+                beaconTitle: "Find-Me Sound Siren & Back Camera Flash",
+                alarmBtn: "RING PHONE ALARM NOW",
+                alarmStop: "STOP RINGING ALARM",
+                flashOff: "BACK CAMERA FLASH: OFF",
+                flashOn: "BACK CAMERA FLASH: ON (BLINKING)",
+                beaconNote: "Blinks on the rear camera flashlight. Responders reach you by calling your phone or opening your map link.",
+                presetsTitle: "⚡ 1-Click Voice Alerts (Tap Picture)",
+                presetAlone: "Walking alone & scared! Stay on the line with me!",
+                presetThief: "Thief behind me! Please help!",
+                presetRobbery: "My house is being robbed! Send police!",
+                presetDanger: "I am in extreme danger! Help me now!",
+                presetNomeds: "Emergency! No medicine, no hospital papers! Help!",
+                presetFire: "House on fire! Need Fire & Ambulance!",
+                presetChildren: "Children or baby in danger! Help!",
+                voiceTitle: "Voice & Translator (Speak to People)",
+                copyText: "Copy",
+                speakText: "Speak",
+                myLangLabel: "Your Language:",
+                localLangLabel: "Speak To Responder In:",
+                origPlaceholderPrompt: "Type your message or tap the microphone to speak",
+                transPlaceholderPrompt: "Ready to translate & speak out loud",
+                inputPlaceholder: "Type message here...",
+                sendBtn: "Send",
+                voiceNote: "Tap Speak to test sound or Mic to speak.",
+                medTitle: "Medical & Trusted Contact Card (Offline)",
+                medGuide: "1) Name & Blood Type (e.g. Ali - O+).<br/>2) Medical condition / allergy / meds.<br/>3) Trusted contact phone for SMS & WhatsApp SOS.",
+                medNamePh: "Name & Blood Type (e.g. Ali - O+)",
+                medNotesPh: "Medical condition / allergy / meds...",
+                medPhonePh: "Trusted contact phone...",
+                saveMedBtn: "Save Emergency Info",
+                copyFullBtn: "Copy Full SOS + Medical Info"
+            },
+            "am": {
+                dir: "ltr",
+                subtitle: "100% ያለ ኢንተርኔት የአደጋ ጊዜ ሁኔታ",
+                offlinePill: "ኦፍላይን ዝግጁ",
+                bannerTitle: "መተግበሪያውን ያውርዱ",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "ያውርዱ",
+                police: "ፖሊስ",
+                ambulance: "አምቡላንስ",
+                fire: "የእሳት አደጋ",
+                callSub: (n) => `ይደውሉ ${n}`,
+                callNote: "ለእውነተኛ የአደጋ ጊዜ ብቻ። መደወል በቀጥታ የአደጋ ቁጥር ይደውላል፤ ቅዳ እና ላክ መረጃን ያጋራሉ።",
+                gpsTitle: "GPS አካባቢ (መደበኛ እና ቀጥታ)",
+                normalGps: "መደበኛ GPS",
+                liveOff: "ቀጥታ GPS: ጠፍቷል",
+                liveOn: "ቀጥታ GPS: በርቷል",
+                gpsDefault: 'አካባቢን ለማንበብ "መደበኛ GPS" ወይም "ቀጥታ GPS" ይንኩ',
+                smsBtn: "SMS (ያለ ኔት)",
+                waBtn: "WhatsApp",
+                copyGps: "GPS ቅዳ",
+                shareSos: "SOS አጋራ",
+                noNetGuide: "ኢንተርኔት የለም? 1) የአደጋ ቁጥር ይደውሉ። 2) የ GPS ቁጥሮችን በ SMS ይላኩ። 3) መረጃ ለማቆየት አንድ ጊዜ በኢንተርኔት ይክፈቱ።",
+                beaconTitle: "የማንቂያ ድምጽ እና የኋላ ካሜራ ፍላሽ",
+                alarmBtn: "የስልክ ማንቂያ አሁን ያሰሙ",
+                alarmStop: "ማንቂያ አቁም",
+                flashOff: "የኋላ ካሜራ ፍላሽ: ጠፍቷል",
+                flashOn: "የኋላ ካሜራ ፍላሽ: በርቷል",
+                beaconNote: "በኋላ ካሜራ ፍላሽ ብልጭ ይላል። አድራሻዎን በስልክ ወይም በካርታ ሊንክ ማግኘት ይቻላል።",
+                presetsTitle: "⚡ በአንድ ንክኪ የድምጽ ማንቂያዎች",
+                presetAlone: "በመንገድ ብቻዬን እየሄድኩ ነው እና ፈርቻለሁ! በስልክ ያናግሩኝ!",
+                presetThief: "ከኋላዬ ሌባ አለ! እባክዎ ይርዱኝ!",
+                presetRobbery: "ቤቴ እየተዘረፈ ነው! ፖሊስ ይላኩልን!",
+                presetDanger: "በከፍተኛ አደጋ ውስጥ ነኝ! አሁን ይርዱኝ!",
+                presetNomeds: "አደጋ! መድሃኒት ወይም የሆስፒታል ወረቀት የለኝም! ይርዱኝ!",
+                presetFire: "ቤቴ በእሳት እየተቃጠለ ነው! እሳት አደጋ እና አምቡላንስ ያስፈልጋል!",
+                presetChildren: "ትናንሽ ልጆች በአደጋ ውስጥ ናቸው! አሁን ይርዱን!",
+                voiceTitle: "ድምጽ እና ተርጓሚ (ከሰዎች ጋር ለመነጋገር)",
+                copyText: "ቅዳ",
+                speakText: "ተናገር",
+                myLangLabel: "የእርስዎ ቋንቋ:",
+                localLangLabel: "ከመልስ ሰጪ ጋር በቋንቋ:",
+                origPlaceholderPrompt: "መልእክትዎን ይጻፉ ወይም ማይክሮፎን ይንኩ",
+                transPlaceholderPrompt: "ለመተርጎም እና በድምጽ ለማውጣት ዝግጁ",
+                inputPlaceholder: "መልእክት እዚህ ይጻፉ...",
+                sendBtn: "ላክ",
+                voiceNote: "ድምጽ ለመሞከር ተናገር ወይም ማይክ ይንኩ።",
+                medTitle: "የህክምና እና የታመነ ሰው ካርድ (ኦፍላይን)",
+                medGuide: "1) ስም እና የደም አይነት (ለምሳሌ Ali - O+)።<br/>2) የጤና ሁኔታ / አለርጂ / መድሃኒት።<br/>3) ለ SMS እና WhatsApp SOS የሚሆን የታመነ ስልክ።",
+                medNamePh: "ስም እና የደም አይነት (ለምሳሌ Ali - O+)",
+                medNotesPh: "የጤና ሁኔታ / አለርጂ / መድሃኒት...",
+                medPhonePh: "የታመነ ስልክ ቁጥር...",
+                saveMedBtn: "የአደጋ መረጃ አስቀምጥ",
+                copyFullBtn: "ሙሉ SOS + የህክምና መረጃ ቅዳ"
+            },
+            "so": {
+                dir: "ltr",
+                subtitle: "Xaalad Degdeg ah 100% Internet La'aan",
+                offlinePill: "OFFLINE DIYAAR",
+                bannerTitle: "Soo degso abka",
+                bannerSub: "Google Play Store • Abulaa SOS",
+                bannerBadge: "SOO DEG",
+                police: "Boolis",
+                ambulance: "Ambalaas",
+                fire: "Dab-damis",
+                callSub: (n) => `Wac ${n}`,
+                callNote: "Xaaladaha degdegga ah oo keliya. Wicitaanku wuxuu wacaa adeegga degdegga; Koobi & Dir ayaa la wadaaga xogta.",
+                gpsTitle: "Goobta GPS (Caadi & Toos)",
+                normalGps: "GPS Caadi",
+                liveOff: "GPS Toos: DANSAN",
+                liveOn: "GPS Toos: SHIDAN",
+                gpsDefault: 'Taabo "GPS Caadi" ama "GPS Toos" si aad u akhrido goobta',
+                smsBtn: "SMS (Internet La'aan)",
+                waBtn: "WhatsApp",
+                copyGps: "Koobi GPS",
+                shareSos: "La wadaag SOS",
+                noNetGuide: "Internet ma jiro? 1) Wac lambarka degdegga. 2) Taabo SMS si aad u dirto lambarada GPS. 3) Hal mar internet ku fur si xogta loo kaydiyo.",
+                beaconTitle: "Dhawaaqa Digniinta & Iftiinka Kamerada Dambe",
+                alarmBtn: "DAAR DIGNIINTA TELEEFANKA HADDA",
+                alarmStop: "JOOJI DIGNIINTA",
+                flashOff: "IFTIINKA DAMBE: DANSAN",
+                flashOn: "IFTIINKA DAMBE: SHIDAN",
+                beaconNote: "Wuxuu ku iftiimaa tooshka dambe ee teleefanka. Waxaa lagaa heli karaa wicitaan ama linkiga khariidadda.",
+                presetsTitle: "⚡ Digniino Cod ah 1-Taabasho",
+                presetAlone: "Keligay ayaan waddada ku socdaa waana baqayaa! Taleefanka igula hadal!",
+                presetThief: "Waxaa iga dambeeya tuug! Fadlan i caawi!",
+                presetRobbery: "Gurigayga ayaa la jabsanayaa hadda! Boolis soo dir!",
+                presetDanger: "Waxaan ku jiraa khatar aad u weyn! Hadda i caawi!",
+                presetNomeds: "Degdeg! Ma haysto dawo ama waraaqo isbitaal! I caawi!",
+                presetFire: "Gurigayga ayaa gubanaya! Dab-damis iyo ambalaas ayaa loo baahan yahay!",
+                presetChildren: "Carruur yar yar ayaa khatar ku jira! Hadda na caawiya!",
+                voiceTitle: "Cod & Turjubaan (Kula Hadal Dadka)",
+                copyText: "Koobi",
+                speakText: "Hadal",
+                myLangLabel: "Luqaddaada:",
+                localLangLabel: "Kula Hadal Luqadda:",
+                origPlaceholderPrompt: "Qor fariintaada ama taabo makarafoonka si aad u hadasho",
+                transPlaceholderPrompt: "Diyaar u ah tarjumaad iyo ku hadal cod dheer",
+                inputPlaceholder: "Halkan ku qor fariinta...",
+                sendBtn: "Dir",
+                voiceNote: "Taabo Hadal si aad codka u tijaabiso ama Makarafoonka.",
+                medTitle: "Kaarka Caafimaadka & Qofka Lagu Kalsoon Yahay",
+                medGuide: "1) Magaca & Nooca Dhiigga (tusaale Ali - O+).<br/>2) Xaalad caafimaad / xasaasiyad / dawo.<br/>3) Teleefanka qofka lagu kalsoon yahay ee SMS & WhatsApp SOS.",
+                medNamePh: "Magaca & Nooca Dhiigga (tusaale Ali - O+)",
+                medNotesPh: "Xaalad caafimaad / xasaasiyad / dawo...",
+                medPhonePh: "Teleefanka qofka lagu kalsoon yahay...",
+                saveMedBtn: "Kaydi Xogta Degdegga",
+                copyFullBtn: "Koobi SOS Dhammaystiran + Xogta Caafimaadka"
+            }
+        };
+
+        function applyRegionUILanguage(code) {
+            const info = countryEmergencyMap[code] || countryEmergencyMap["UK"];
+            const localeKey = info.uiLang || "en";
+            const t = uiLocalePack[localeKey] || uiLocalePack["en"];
+            const shell = document.getElementById("app-shell");
+
+            if (shell) {
+                shell.dir = t.dir;
+                shell.style.textAlign = t.dir === "rtl" ? "right" : "left";
+            }
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = val;
+            };
+            const setHtml = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = val;
+            };
+            const setPh = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.placeholder = val;
+            };
+
+            setText("ui-app-subtitle", t.subtitle);
+            setText("ui-offline-pill", t.offlinePill);
+            setText("ui-banner-title", t.bannerTitle);
+            setText("ui-banner-sub", t.bannerSub);
+            setText("ui-banner-badge", t.bannerBadge);
+            setText("ui-police-name", t.police);
+            setText("ui-ambulance-name", t.ambulance);
+            setText("ui-fire-name", t.fire);
+            setText("police-sub", t.callSub(info.police));
+            setText("ambulance-sub", t.callSub(info.ambulance));
+            setText("fire-sub", t.callSub(info.fire));
+            setText("ui-call-note", t.callNote);
+            setText("ui-gps-title", t.gpsTitle);
+            setText("ui-normal-gps-btn", t.normalGps);
+            setText("ui-sms-btn", t.smsBtn);
+            setText("ui-wa-btn", t.waBtn);
+            setText("ui-copy-gps-btn", t.copyGps);
+            setText("ui-share-sos-btn", t.shareSos);
+            setText("no-net-guide", t.noNetGuide);
+            setText("ui-beacon-title", t.beaconTitle);
+            setText("ui-presets-title", t.presetsTitle);
+            setText("ui-preset-alone", t.presetAlone);
+            setText("ui-preset-thief", t.presetThief);
+            setText("ui-preset-robbery", t.presetRobbery);
+            setText("ui-preset-danger", t.presetDanger);
+            setText("ui-preset-nomeds", t.presetNomeds);
+            setText("ui-preset-fire", t.presetFire);
+            setText("ui-preset-children", t.presetChildren);
+            setText("ui-voice-title-text", t.voiceTitle);
+            setText("ui-copy-trans-text", t.copyText);
+            setText("ui-speak-btn-text", t.speakText);
+            setText("ui-my-lang-label", t.myLangLabel);
+            setText("ui-local-lang-label", t.localLangLabel);
+            setPh("emergency-input", t.inputPlaceholder);
+            setText("ui-send-btn", t.sendBtn);
+            setText("voice-status-note", t.voiceNote);
+            setText("ui-med-title", t.medTitle);
+            setHtml("ui-med-guide", t.medGuide);
+            setPh("med-name-blood", t.medNamePh);
+            setPh("med-notes", t.medNotesPh);
+            setPh("med-ice-phone", t.medPhonePh);
+            setText("save-med-btn", t.saveMedBtn);
+            setText("copy-card-btn", t.copyFullBtn);
+
+            const liveBtn = document.getElementById("live-gps-btn");
+            if (liveBtn) {
+                liveBtn.innerText = liveWatchId !== null ? t.liveOn : t.liveOff;
+            }
+            const alarmText = document.getElementById("ui-alarm-btn-text");
+            if (alarmText) {
+                alarmText.innerText = isBeaconRinging ? t.alarmStop : t.alarmBtn;
+            }
+            const flashText = document.getElementById("ui-flash-btn-text");
+            if (flashText) {
+                flashText.innerText = isStrobeOn ? t.flashOn : t.flashOff;
+            }
+            const beaconNote = document.getElementById("beacon-status");
+            if (beaconNote) {
+                beaconNote.innerText = t.beaconNote;
+            }
+            const gpsDisp = document.getElementById("gps-display");
+            if (gpsDisp && !currentLat && !currentLng) {
+                gpsDisp.innerText = t.gpsDefault;
+            }
+            const origLine = document.getElementById("orig-line");
+            if (origLine && origLine.dataset.isPrompt !== "false") {
+                origLine.innerText = t.origPlaceholderPrompt;
+            }
+            const transLine = document.getElementById("trans-line");
+            if (transLine && transLine.dataset.isPrompt !== "false") {
+                transLine.innerText = t.transPlaceholderPrompt;
+            }
+        }
 
         function changeEmergencyRegion() {
             const select = document.getElementById("region-select");
@@ -871,17 +1428,13 @@
             const policeLink = document.getElementById("call-police-link");
             const ambLink = document.getElementById("call-ambulance-link");
             const fireLink = document.getElementById("call-fire-link");
-            const policeSub = document.getElementById("police-sub");
-            const ambSub = document.getElementById("ambulance-sub");
-            const fireSub = document.getElementById("fire-sub");
 
             if (headerLabel) headerLabel.innerText = info.label;
             if (policeLink) policeLink.href = "tel:" + info.police;
             if (ambLink) ambLink.href = "tel:" + info.ambulance;
             if (fireLink) fireLink.href = "tel:" + info.fire;
-            if (policeSub) policeSub.innerText = "Call " + info.police;
-            if (ambSub) ambSub.innerText = "Call " + info.ambulance;
-            if (fireSub) fireSub.innerText = "Call " + info.fire;
+
+            applyRegionUILanguage(code);
         }
 
         function saveGPSCoords(lat, lng, acc) {
@@ -953,22 +1506,24 @@
                 }
                 if (btn) {
                     btn.classList.remove("ringing");
-                    btn.innerHTML = "<span>RING PHONE ALARM NOW</span>";
+                    btn.innerHTML = '<span id="ui-alarm-btn-text">RING PHONE ALARM NOW</span>';
                 }
                 if (note) {
                     note.innerText = "Siren stopped.";
                 }
+                changeEmergencyRegion();
                 return;
             }
 
             isBeaconRinging = true;
             if (btn) {
                 btn.classList.add("ringing");
-                btn.innerHTML = "<span>STOP RINGING ALARM</span>";
+                btn.innerHTML = '<span id="ui-alarm-btn-text">STOP RINGING ALARM</span>';
             }
             if (note) {
                 note.innerText = "EMERGENCY SIREN ACTIVE! Turn phone volume UP (+) to maximum.";
             }
+            changeEmergencyRegion();
 
             let pulseStep = 0;
             playSirenPulse(pulseStep++);
@@ -985,9 +1540,10 @@
             if (btn) {
                 btn.classList.toggle("active", isStrobeOn);
                 btn.innerHTML = isStrobeOn
-                    ? "<span>BACK CAMERA FLASH: ON (BLINKING)</span>"
-                    : "<span>BACK CAMERA FLASH: OFF</span>";
+                    ? '<span id="ui-flash-btn-text">BACK CAMERA FLASH: ON (BLINKING)</span>'
+                    : '<span id="ui-flash-btn-text">BACK CAMERA FLASH: OFF</span>';
             }
+            changeEmergencyRegion();
 
             if (torchInterval) {
                 clearInterval(torchInterval);
@@ -1028,33 +1584,36 @@
                         isStrobeOn = false;
                         if (btn) {
                             btn.classList.remove("active");
-                            btn.innerHTML = "<span>BACK CAMERA FLASH: OFF</span>";
+                            btn.innerHTML = '<span id="ui-flash-btn-text">BACK CAMERA FLASH: OFF</span>';
                         }
                         if (torchStream) {
                             torchStream.getTracks().forEach(t => t.stop());
                             torchStream = null;
                         }
                         if (note) note.innerText = "Rear camera flash LED is not allowed/supported in this browser; use your phone's built-in flashlight.";
+                        changeEmergencyRegion();
                     }
                 } else {
                     isStrobeOn = false;
                     if (btn) {
                         btn.classList.remove("active");
-                        btn.innerHTML = "<span>BACK CAMERA FLASH: OFF</span>";
+                        btn.innerHTML = '<span id="ui-flash-btn-text">BACK CAMERA FLASH: OFF</span>';
                     }
                     if (note) note.innerText = "Camera flash is not supported in this browser.";
+                    changeEmergencyRegion();
                 }
             } catch (e) {
                 isStrobeOn = false;
                 if (btn) {
                     btn.classList.remove("active");
-                    btn.innerHTML = "<span>BACK CAMERA FLASH: OFF</span>";
+                    btn.innerHTML = '<span id="ui-flash-btn-text">BACK CAMERA FLASH: OFF</span>';
                 }
                 if (torchStream) {
                     torchStream.getTracks().forEach(t => t.stop());
                     torchStream = null;
                 }
                 if (note) note.innerText = "Allow camera permission so the rear flashlight can blink ON / OFF.";
+                changeEmergencyRegion();
             }
         }
 
@@ -1327,9 +1886,7 @@
             const transEl = document.getElementById("trans-line");
             const currentDisplayed = transEl ? transEl.innerText.trim() : "";
             const targetLang = document.getElementById("local-lang").value || "en-GB";
-            const toSpeak = (currentDisplayed && currentDisplayed !== "Ready to translate & speak out loud")
-                ? currentDisplayed
-                : lastSpokenText;
+            const toSpeak = (currentDisplayed && transEl && transEl.dataset.isPrompt !== "false" ? "" : currentDisplayed) || lastSpokenText;
             speakText(toSpeak, targetLang);
         }
 
@@ -1373,16 +1930,16 @@
                 navigator.geolocation.clearWatch(liveWatchId);
                 liveWatchId = null;
                 if (btn) {
-                    btn.innerText = "Live GPS: OFF";
                     btn.classList.remove("active");
                 }
+                changeEmergencyRegion();
                 return;
             }
 
             if (btn) {
-                btn.innerText = "Live GPS: ON";
                 btn.classList.add("active");
             }
+            changeEmergencyRegion();
             if (gpsDisplay) gpsDisplay.innerText = "Starting live GPS tracking...";
 
             liveWatchId = navigator.geolocation.watchPosition(
@@ -1399,6 +1956,9 @@
 
         function buildEmergencyMessage() {
             let msg = "NO-INTERNET SOS! I am in danger / need help. Please call me or check my GPS coordinates.";
+            if (activeEmergencyReason && activeEmergencyReason.trim()) {
+                msg += ` Situation: ${activeEmergencyReason.trim()}.`;
+            }
             if (currentLat && currentLng) {
                 msg += ` GPS Coords: ${currentLat}, ${currentLng} (https://maps.google.com/?q=${currentLat},${currentLng})`;
             } else {
@@ -1415,39 +1975,26 @@
             return msg;
         }
 
-        function getSavedIcePhone() {
-            const inputEl = document.getElementById("med-ice-phone");
-            if (inputEl && inputEl.value && inputEl.value.trim()) {
-                return inputEl.value.trim();
-            }
-            try {
-                const raw = localStorage.getItem("abulaa_med_card");
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && parsed.icePhone && parsed.icePhone.trim()) {
-                        return parsed.icePhone.trim();
-                    }
-                }
-            } catch (e) {}
-            return "";
-        }
+        function copyTranslatedText() {
+            const transEl = document.getElementById("trans-line");
+            const origEl = document.getElementById("orig-line");
+            const btn = document.getElementById("copy-trans-btn");
+            const transText = transEl ? transEl.innerText.trim() : "";
+            const origText = origEl ? origEl.innerText.trim() : "";
 
-        function updateShareLinks() {
-            const msg = buildEmergencyMessage();
-            const encoded = encodeURIComponent(msg);
-            const icePhone = getSavedIcePhone().replace(/[^+\d]/g, "");
-            const smsLink = document.getElementById("sms-link");
-            const waLink = document.getElementById("whatsapp-link");
-
-            if (smsLink) {
-                const sep = navigator.userAgent.toLowerCase().includes("iphone") || navigator.userAgent.toLowerCase().includes("ipad") ? "&" : "?";
-                smsLink.href = `sms:${icePhone}${sep}body=${encoded}`;
+            let textToCopy = (transEl && transEl.dataset.isPrompt !== "false") ? "" : transText;
+            if (!textToCopy) {
+                textToCopy = (origEl && origEl.dataset.isPrompt !== "false") ? lastSpokenText : origText;
             }
-            if (waLink) {
-                const cleanWa = icePhone.replace(/^\+/, "");
-                waLink.href = cleanWa
-                    ? `https://wa.me/${cleanWa}?text=${encoded}`
-                    : `https://wa.me/?text=${encoded}`;
+
+            if (textToCopy && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).catch(() => {});
+            }
+
+            if (btn) {
+                const oldHtml = btn.innerHTML;
+                btn.innerHTML = "<span>Copied</span>";
+                setTimeout(() => { btn.innerHTML = oldHtml; }, 1400);
             }
         }
 
@@ -1481,218 +2028,4 @@
                 }).catch(() => {});
             } else {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).catch(() => {});
-                }
-                const btn = document.getElementById("share-sys-btn");
-                if (btn) {
-                    const oldHtml = btn.innerHTML;
-                    btn.innerHTML = "<span>Copied SOS</span>";
-                    setTimeout(() => { btn.innerHTML = oldHtml; }, 1500);
-                }
-            }
-        }
-
-        function copyGPSCoords() {
-            const btn = document.getElementById("copy-gps-btn");
-            const textToCopy = (currentLat && currentLng)
-                ? `${currentLat}, ${currentLng}`
-                : "No GPS coordinates yet";
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(textToCopy).catch(() => {});
-            }
-            if (btn) {
-                const oldHtml = btn.innerHTML;
-                btn.innerHTML = "<span>Copied</span>";
-                setTimeout(() => { btn.innerHTML = oldHtml; }, 1500);
-            }
-        }
-
-        function copyFullEmergencyReport() {
-            const btn = document.getElementById("copy-card-btn");
-            const fullText = buildEmergencyMessage();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(fullText).catch(() => {});
-            }
-            if (btn) {
-                const oldText = btn.innerText;
-                btn.innerText = "Copied Full SOS + Medical Info";
-                setTimeout(() => { btn.innerText = oldText; }, 1500);
-            }
-        }
-
-        function detectTopic(text) {
-            const lower = (text || "").toLowerCase();
-            if (lower.includes("alone") || lower.includes("walking") || lower.includes("scared") || lower.includes("afraid") || lower.includes("stay on") || lower.includes("talk with me") || lower.includes("لوحدي") || lower.includes("خايف") || lower.includes("خائف") || lower.includes("beynay") || lower.includes("ferihe") || lower.includes("bichahen")) {
-                return "alone";
-            }
-            if (lower.includes("medicine") || lower.includes("pills") || lower.includes("hospital") || lower.includes("medhanit") || lower.includes("dawai") || lower.includes("dawo") || lower.includes("حبوب") || lower.includes("أدوية") || lower.includes("مستشفى")) {
-                return "nomeds";
-            }
-            if (lower.includes("thief") || lower.includes("ladro") || lower.includes("sraqi") || lower.includes("leba") || lower.includes("tuug") || lower.includes("chor") || lower.includes("لص") || lower.includes("حرامي")) {
-                return "thief";
-            }
-            if (lower.includes("rob") || lower.includes("svalig") || lower.includes("zref") || lower.includes("zerefe") || lower.includes("jabs") || lower.includes("chori") || lower.includes("سرق")) {
-                return "robbery";
-            }
-            if (lower.includes("fire") || lower.includes("fuoco") || lower.includes("fiamme") || lower.includes("hawi") || lower.includes("esat") || lower.includes("dab") || lower.includes("aag") || lower.includes("حريق") || lower.includes("نار") || lower.includes("يحترق")) {
-                return "fire";
-            }
-            if (lower.includes("child") || lower.includes("baby") || lower.includes("bambin") || lower.includes("neonato") || lower.includes("qoldu") || lower.includes("lijoch") || lower.includes("carruur") || lower.includes("bachay") || lower.includes("طفل") || lower.includes("أطفال")) {
-                return "children";
-            }
-            if (lower.includes("danger") || lower.includes("pericolo") || lower.includes("hadega") || lower.includes("adega") || lower.includes("khatar") || lower.includes("خطر")) {
-                return "danger";
-            }
-            return "help";
-        }
-
-        function translateAndSpeak(rawText) {
-            const trimmed = (rawText || "").trim();
-            if (!trimmed) return;
-
-            const myLang = document.getElementById("my-lang").value;
-            const responderLang = document.getElementById("local-lang").value;
-            const origEl = document.getElementById("orig-line");
-            const transEl = document.getElementById("trans-line");
-
-            const topicKey = detectTopic(trimmed);
-            const topicSet = phraseBank[topicKey] || phraseBank["help"];
-
-            let translatedForPeople = topicSet[responderLang] || topicSet["en-GB"];
-            const knownPhrases = Object.values(phraseBank).flatMap(obj => Object.values(obj));
-            const isKnownPhrase = knownPhrases.some(p => p.toLowerCase() === trimmed.toLowerCase());
-
-            if (!isKnownPhrase && topicKey === "help" && trimmed.length > 0) {
-                translatedForPeople = (responderLang === myLang) ? trimmed : topicSet[responderLang];
-            }
-
-            if (origEl) {
-                origEl.dir = myLang.startsWith("ar") || myLang.startsWith("ur") ? "rtl" : "ltr";
-                origEl.style.textAlign = origEl.dir === "rtl" ? "right" : "left";
-                origEl.innerText = trimmed;
-            }
-            if (transEl) {
-                transEl.dir = responderLang.startsWith("ar") || responderLang.startsWith("ur") ? "rtl" : "ltr";
-                transEl.style.textAlign = transEl.dir === "rtl" ? "right" : "left";
-                transEl.innerText = translatedForPeople;
-            }
-
-            speakText(translatedForPeople, responderLang, topicKey);
-        }
-
-        window.addEventListener("DOMContentLoaded", () => {
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.getVoices();
-                window.speechSynthesis.onvoiceschanged = () => {
-                    window.speechSynthesis.getVoices();
-                };
-            }
-            changeEmergencyRegion();
-            loadSavedGPS();
-            loadMedicalCard();
-            updateShareLinks();
-        });
-
-        function triggerPreset(defaultEnglishPhrase) {
-            const myLang = document.getElementById("my-lang").value;
-            const responderLang = document.getElementById("local-lang").value;
-            const topicKey = detectTopic(defaultEnglishPhrase);
-            const myPhrase = (phraseBank[topicKey] && phraseBank[topicKey][myLang]) || defaultEnglishPhrase;
-            const spoken = (phraseBank[topicKey] && phraseBank[topicKey][responderLang]) || defaultEnglishPhrase;
-
-            const origEl = document.getElementById("orig-line");
-            const transEl = document.getElementById("trans-line");
-            if (origEl) {
-                origEl.dir = myLang.startsWith("ar") || myLang.startsWith("ur") ? "rtl" : "ltr";
-                origEl.style.textAlign = origEl.dir === "rtl" ? "right" : "left";
-                origEl.innerText = myPhrase;
-            }
-            if (transEl) {
-                transEl.dir = responderLang.startsWith("ar") || responderLang.startsWith("ur") ? "rtl" : "ltr";
-                transEl.style.textAlign = transEl.dir === "rtl" ? "right" : "left";
-                transEl.innerText = spoken;
-            }
-
-            speakText(spoken, responderLang, topicKey);
-        }
-
-        function processMessageInput() {
-            const inputEl = document.getElementById("emergency-input");
-            if (!inputEl) return;
-            const text = inputEl.value.trim();
-            if (!text) return;
-
-            translateAndSpeak(text);
-            inputEl.value = "";
-        }
-
-        function updateTranslatorPreview() {
-            const origEl = document.getElementById("orig-line");
-            const transEl = document.getElementById("trans-line");
-            if (origEl) {
-                origEl.dir = "ltr";
-                origEl.style.textAlign = "left";
-                origEl.innerText = "Type your message or tap the microphone to speak";
-            }
-            if (transEl) {
-                transEl.dir = "ltr";
-                transEl.style.textAlign = "left";
-                transEl.innerText = "Ready to translate & speak out loud";
-            }
-        }
-
-        function startVoiceInput() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            const origEl = document.getElementById("orig-line");
-            const inputEl = document.getElementById("emergency-input");
-            const micBtn = document.getElementById("mic-btn");
-            const statusNote = document.getElementById("voice-status-note");
-
-            if (!SpeechRecognition) {
-                if (statusNote) statusNote.innerText = "Mic speech recognition not supported in this browser. Type message below.";
-                if (inputEl) inputEl.focus();
-                return;
-            }
-
-            try {
-                const recognition = new SpeechRecognition();
-                recognition.lang = document.getElementById("my-lang").value || "en-GB";
-                recognition.interimResults = false;
-                recognition.maxAlternatives = 1;
-
-                if (micBtn) micBtn.classList.add("listening");
-                if (statusNote) statusNote.innerText = "Listening now... Speak clearly into your phone mic.";
-                if (origEl) {
-                    origEl.dir = "ltr";
-                    origEl.style.textAlign = "left";
-                    origEl.innerText = "Listening to your voice...";
-                }
-
-                recognition.onresult = (event) => {
-                    if (micBtn) micBtn.classList.remove("listening");
-                    const spokenText = event.results[0][0].transcript;
-                    if (inputEl) inputEl.value = spokenText;
-                    if (statusNote) statusNote.innerText = "Voice captured & translated!";
-                    translateAndSpeak(spokenText);
-                };
-
-                recognition.onerror = () => {
-                    if (micBtn) micBtn.classList.remove("listening");
-                    if (statusNote) {
-                        statusNote.innerText = "Mic needs Chrome Microphone permission & internet, or type text below.";
-                    }
-                };
-
-                recognition.onend = () => {
-                    if (micBtn) micBtn.classList.remove("listening");
-                };
-
-                recognition.start();
-            } catch (err) {
-                if (micBtn) micBtn.classList.remove("listening");
-                if (statusNote) statusNote.innerText = "Unable to start mic. Type message in box below.";
-            }
-        }
-    </script>
-</body>
-</html>
+                    navigator.clipb
